@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- 公共 CSS 引入 -->
+<th:block th:fragment="head-css">
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/static/css/app.css}" />
+    <!--[if lt IE 9]>
+    <script th:src="@{/webjars/html5shiv/3.7.3/html5shiv.min.js}"></script>
+    <script th:src="@{/webjars/respond/1.4.2/dest/respond.min.js}"></script>
+    <![endif]-->
+</th:block>
+
+<!-- 顶部导航栏 -->
+<nav th:fragment="navbar" class="navbar navbar-default navbar-static-top">
+    <div class="container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+                data-target="#navbar-collapse" aria-expanded="false">
+                <span class="sr-only">切换导航</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/drones">
+                <span class="glyphicon glyphicon-send" aria-hidden="true"></span> 无人机管理系统
+            </a>
+        </div>
+        <div class="collapse navbar-collapse" id="navbar-collapse">
+            <ul class="nav navbar-nav navbar-right">
+                <li><a href="javascript:void(0)" id="btn-logout">
+                    <span class="glyphicon glyphicon-log-out" aria-hidden="true"></span> 退出登录
+                </a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- 公共 JS 引入 -->
+<th:block th:fragment="scripts">
+    <script th:src="@{/webjars/jquery/1.12.4/jquery.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/3.3.7/js/bootstrap.min.js}"></script>
+</th:block>
+
+<!-- 消息条模板（行内使用，通过 JS 渲染） -->
+<th:block th:fragment="alert-template">
+    <script type="text/html" id="tmpl-alert-error">
+        <div class="alert alert-danger alert-dismissible" role="alert">
+            <button type="button" class="close" data-dismiss="alert" aria-label="关闭">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+            <span class="alert-msg"></span>
+        </div>
+    </script>
+    <script type="text/html" id="tmpl-alert-success">
+        <div class="alert alert-success alert-dismissible" role="alert">
+            <button type="button" class="close" data-dismiss="alert" aria-label="关闭">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <span class="glyphicon glyphicon-ok-sign" aria-hidden="true"></span>
+            <span class="alert-msg"></span>
+        </div>
+    </script>
+</th:block>
+
+</html>

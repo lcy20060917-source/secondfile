@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>无人机管理系统</title>
+    <th:block th:replace="fragments/layout :: head-css" />
+</head>
+<body>
+    <div th:replace="fragments/layout :: navbar"></div>
+
+    <!-- 消息区域 -->
+    <div class="container">
+        <div id="alert-area"></div>
+    </div>
+
+    <th:block th:replace="fragments/layout :: alert-template"></th:block>
+
+    <!-- 列表页内容 -->
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <!-- 工具栏 -->
+                <div class="well well-sm clearfix" style="margin-top: 10px;">
+                    <form id="search-form" class="form-inline pull-left">
+                        <div class="form-group">
+                            <div class="input-group">
+                                <div class="input-group-addon">
+                                    <span class="glyphicon glyphicon-search"></span>
+                                </div>
+                                <input type="text" id="keyword" class="form-control"
+                                    placeholder="搜索编号、型号..." style="width: 240px;" />
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-default">查询</button>
+                        <button type="button" id="btn-reset" class="btn btn-default">重置</button>
+                        <span class="text-muted" style="margin-left: 8px;">
+                            共 <strong id="drone-count">0</strong> 条
+                        </span>
+                    </form>
+                    <a href="/drones/new" class="btn btn-success pull-right">
+                        <span class="glyphicon glyphicon-plus"></span> 新增无人机
+                    </a>
+                </div>
+
+                <!-- 加载状态 -->
+                <div id="loading-indicator" class="text-center" style="padding: 40px 0;">
+                    <p class="text-muted">
+                        <span class="glyphicon glyphicon-refresh gly-spin"></span> 加载中...
+                    </p>
+                </div>
+
+                <!-- 数据表格 -->
+                <div class="table-responsive">
+                    <table id="drone-table" class="table table-striped table-hover table-bordered"
+                        style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>编号</th>
+                                <th>型号</th>
+                                <th>用途</th>
+                                <th>载重 (kg)</th>
+                                <th>续航 (min)</th>
+                                <th>状态</th>
+                                <th style="width: 120px;">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="drone-tbody">
+                            <tr id="row-empty">
+                                <td colspan="8" class="text-center text-muted">暂无数据</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragments/layout :: scripts"></div>
+    <script th:src="@{/static/js/app.js}"></script>
+    <script th:src="@{/static/js/drone-list.js}"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${isEdit} ? '编辑无人机' : '新增无人机'">无人机管理</title>
+    <th:block th:replace="fragments/layout :: head-css" />
+</head>
+<body>
+    <div th:replace="fragments/layout :: navbar"></div>
+
+    <!-- 消息区域 -->
+    <div class="container">
+        <div id="alert-area"></div>
+    </div>
+
+    <th:block th:replace="fragments/layout :: alert-template"></th:block>
+
+    <!-- 表单页内容 -->
+    <div class="container">
+        <!-- 顶部导航 -->
+        <div class="row" style="margin-top: 10px; margin-bottom: 20px;">
+            <div class="col-xs-12 clearfix">
+                <a href="/drones" class="btn btn-default pull-left">
+                    <span class="glyphicon glyphicon-arrow-left"></span> 返回列表
+                </a>
+                <h4 class="pull-left" style="margin: 8px 0 0 16px;">
+                    <span th:text="${isEdit} ? '编辑无人机' : '新增无人机'"></span>
+                    <small id="drone-code-sub" class="text-muted" style="display: none;"></small>
+                </h4>
+            </div>
+        </div>
+
+        <!-- 加载状态 -->
+        <div id="loading-detail" class="text-center" style="padding: 40px 0; display: none;">
+            <p class="text-muted">
+                <span class="glyphicon glyphicon-refresh gly-spin"></span> 加载中...
+            </p>
+        </div>
+
+        <!-- 表单面板 -->
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <form id="drone-form" class="form-horizontal">
+                    <!-- 用 data 属性传递服务端变量 -->
+                    <input type="hidden" id="drone-id" data-value=""
+                        th:attr="data-value=${isEdit} ? ${droneId} : ''" />
+                    <input type="hidden" id="is-edit" data-value=""
+                        th:attr="data-value=${isEdit} ? 'true' : 'false'" />
+
+                    <!-- 编号 -->
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="drone-code">编号</label>
+                        <div class="col-sm-4">
+                            <input type="text" id="drone-code" class="form-control"
+                                maxlength="64" required autocomplete="off"
+                                th:readonly="${isEdit}" />
+                        </div>
+                    </div>
+
+                    <!-- 型号 -->
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="model">型号</label>
+                        <div class="col-sm-4">
+                            <input type="text" id="model" class="form-control"
+                                maxlength="100" list="model-suggestions" required autocomplete="off" />
+                            <datalist id="model-suggestions">
+                                <option value="Mavic 3" />
+                                <option value="Phantom 4" />
+                                <option value="Matrice 300" />
+                                <option value="Autel EVO II" />
+                            </datalist>
+                        </div>
+                    </div>
+
+                    <!-- 用途 -->
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="usage-scenario">用途</label>
+                        <div class="col-sm-4">
+                            <input type="text" id="usage-scenario" class="form-control"
+                                maxlength="100" list="usage-suggestions" required autocomplete="off" />
+                            <datalist id="usage-suggestions">
+                                <option value="巡检" />
+                                <option value="测绘" />
+                                <option value="植保" />
+                                <option value="安防" />
+                                <option value="应急" />
+                            </datalist>
+                        </div>
+                    </div>
+
+                    <!-- 载重 -->
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="payload-kg">
+                            载重 (kg) <small class="text-muted">0–500</small>
+                        </label>
+                        <div class="col-sm-3">
+                            <input type="number" id="payload-kg" class="form-control"
+                                step="0.1" min="0" max="500" required />
+                        </div>
+                    </div>
+
+                    <!-- 续航 -->
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="endurance-minutes">
+                            续航 (min) <small class="text-muted">1–720</small>
+                        </label>
+                        <div class="col-sm-3">
+                            <input type="number" id="endurance-minutes" class="form-control"
+                                min="1" max="720" required />
+                        </div>
+                    </div>
+
+                    <!-- 状态 -->
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="status">状态</label>
+                        <div class="col-sm-3">
+                            <select id="status" class="form-control">
+                                <option value="ACTIVE">在用 (ACTIVE)</option>
+                                <option value="MAINTENANCE">维修 (MAINTENANCE)</option>
+                                <option value="RETIRED">停用 (RETIRED)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 编辑模式：显示当前 AI 来源 -->
+                    <div id="ai-source-info" class="form-group" style="display: none;">
+                        <div class="col-sm-offset-2 col-sm-8">
+                            <div class="alert alert-info" style="margin-bottom: 0;">
+                                <span id="ai-source-text"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI 属性策略 -->
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">AI 属性策略</label>
+                        <div class="col-sm-8">
+                            <label class="radio-inline" th:if="${isEdit}">
+                                <input type="radio" name="ai-mode" value="KEEP" checked="checked" /> 保留现有
+                            </label>
+                            <label class="radio-inline" th:if="${!isEdit}">
+                                <input type="radio" name="ai-mode" value="REGENERATE" checked="checked" /> 根据参数自动生成
+                            </label>
+                            <label class="radio-inline" th:if="${isEdit}">
+                                <input type="radio" name="ai-mode" value="REGENERATE" /> 清空并重算
+                            </label>
+                            <label class="radio-inline">
+                                <input type="radio" name="ai-mode" value="MANUAL" />
+                                <span th:text="${isEdit} ? '手工覆盖 JSON' : '手工填写 JSON'"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- AI 属性 JSON -->
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label" for="ai-json">
+                            AI 属性 (JSON)
+                        </label>
+                        <div class="col-sm-6">
+                            <textarea id="ai-json" class="form-control" rows="4"
+                                placeholder="自动模式无需填写" disabled
+                                style="font-family: Menlo, Monaco, Consolas, monospace; font-size: 12px;"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- 按钮 -->
+                    <div class="form-group">
+                        <div class="col-sm-offset-2 col-sm-8">
+                            <button type="submit" id="btn-save" class="btn btn-success">
+                                <span class="glyphicon glyphicon-ok"></span>
+                                <span th:text="${isEdit} ? '更新' : '保存'"></span>
+                            </button>
+                            <a href="/drones" class="btn btn-default" style="margin-left: 8px;">取消</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragments/layout :: scripts"></div>
+    <script th:src="@{/static/js/app.js}"></script>
+    <script th:src="@{/static/js/drone-form.js}"></script>
+</body>
+</html>

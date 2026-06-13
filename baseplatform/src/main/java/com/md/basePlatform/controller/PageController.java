@@ -1,22 +1,40 @@
 package com.md.baseplatform.controller;
 
-import org.springframework.boot.web.servlet.error.ErrorController;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 /**
- * SPA 回退控制器，将前端路由路径转发到 index.html，由 Vue hash 路由接管。
+ * Thymeleaf 页面控制器——返回模板视图，前端通过 AJAX 调用 REST API。
  */
 @Controller
-public class PageController implements ErrorController {
+public class PageController {
 
-    @RequestMapping({ "/login", "/drones", "/drones/**" })
-    public String forwardIndex() {
-        return "forward:/index.html";
+    /** 登录页 */
+    @GetMapping("/login")
+    public String login() {
+        return "login";
     }
 
-    @Override
-    public String getErrorPath() {
-        return "/error";
+    /** 无人机列表页 */
+    @GetMapping({"/drones", "/drones/"})
+    public String droneList() {
+        return "drone-list";
+    }
+
+    /** 新增无人机页 */
+    @GetMapping("/drones/new")
+    public String droneCreate(Model model) {
+        model.addAttribute("isEdit", false);
+        return "drone-form";
+    }
+
+    /** 编辑无人机页 */
+    @GetMapping("/drones/{id}/edit")
+    public String droneEdit(@PathVariable("id") Long id, Model model) {
+        model.addAttribute("isEdit", true);
+        model.addAttribute("droneId", id);
+        return "drone-form";
     }
 }
