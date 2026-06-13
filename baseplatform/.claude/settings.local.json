@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Read(//c/Users/lcy/OneDrive/Desktop/cursor-harness-2026.5.14/cupro/**)",
+      "Bash(npm create *)",
+      "Bash(node ./node_modules/vite/bin/vite.js build)",
+      "Bash(./mvnw compile *)",
+      "Bash(./mvnw test *)",
+      "Bash(mysqladmin ping *)",
+      "Bash(./mvnw spring-boot:run -q)",
+      "Bash(node ./node_modules/vite/bin/vite.js --host)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173/)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill //PID 968 //F)",
+      "Bash(curl -s -o /dev/null -w \"backend: %{http_code}\\\\n\" http://localhost:8080/)",
+      "Bash(curl -s -o /dev/null -w \"frontend: %{http_code}\\\\n\" http://localhost:5173/)",
+      "Bash(curl -s http://localhost:8080/)",
+      "WebSearch",
+      "Bash(npm install *)"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/drone_platform?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 20060917LCY
+    druid:
+      initial-size: 1
+      min-idle: 1
+      max-active: 16
+      validation-query: select 1
+      test-while-idle: true
+    initialization-mode: always
+    schema: classpath:db/schema-mysql.sql
+    data: classpath:db/data-mysql.sql

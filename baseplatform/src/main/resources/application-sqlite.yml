@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+  #  url: jdbc:sqlite:./drone.db
+    url: jdbc:sqlite:drone.db
+    username: 
+    password:
+
+    # druid:
+    #   initial-size: 1
+    #   min-idle: 1
+    #   max-active: 8
+    #   validation-query: select 1
+    #   test-while-idle: true
+
+    test-on-borrow: false
+    test-on-return: false
+    initialization-mode: always
+    schema: classpath:db/schema-sqlite.sql
+    data: classpath:db/data-sqlite.sql

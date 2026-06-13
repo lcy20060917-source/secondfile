@@ -1,0 +1,1 @@
+import{r as n}from"./MessageBar-B1boyk1u.js";function o(e){const r=e?{keyword:e}:{};return n.get("/api/drones",{params:r})}function a(e){return n.get(`/api/drones/${e}`)}function s(e){return n.post("/api/drones",e)}function u(e,r){return n.put(`/api/drones/${e}`,r)}function i(e){return n.delete(`/api/drones/${e}`)}export{o as a,s as c,i as d,a as f,u};

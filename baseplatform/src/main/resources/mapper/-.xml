@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.md.baseplatform.mapper.DroneMapper">
+
+    <resultMap id="DroneResultMap" type="com.md.baseplatform.entity.Drone">
+        <id column="id" property="id"/>
+        <result column="drone_code" property="droneCode"/>
+        <result column="model" property="model"/>
+        <result column="usage_scenario" property="usageScenario"/>
+        <result column="payload_kg" property="payloadKg"/>
+        <result column="endurance_minutes" property="enduranceMinutes"/>
+        <result column="ai_attributes_json" property="aiAttributesJson"/>
+        <result column="ai_source" property="aiSource"/>
+        <result column="ai_generated_at" property="aiGeneratedAt"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <sql id="Columns">
+        id, drone_code, model, usage_scenario, payload_kg, endurance_minutes,
+        ai_attributes_json, ai_source, ai_generated_at, status, created_at, updated_at
+    </sql>
+
+    <insert id="insert" parameterType="com.md.baseplatform.entity.Drone"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into drone
+        (drone_code, model, usage_scenario, payload_kg, endurance_minutes,
+         ai_attributes_json, ai_source, ai_generated_at, status, created_at, updated_at)
+        values
+        (#{droneCode}, #{model}, #{usageScenario}, #{payloadKg}, #{enduranceMinutes},
+         #{aiAttributesJson}, #{aiSource}, #{aiGeneratedAt}, #{status}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="update" parameterType="com.md.baseplatform.entity.Drone">
+        update drone
+        set drone_code = #{droneCode},
+            model = #{model},
+            usage_scenario = #{usageScenario},
+            payload_kg = #{payloadKg},
+            endurance_minutes = #{enduranceMinutes},
+            ai_attributes_json = #{aiAttributesJson},
+            ai_source = #{aiSource},
+            ai_generated_at = #{aiGeneratedAt},
+            status = #{status},
+            updated_at = #{updatedAt}
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        delete from drone where id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="DroneResultMap">
+        select <include refid="Columns"/> from drone where id = #{id}
+    </select>
+
+    <select id="selectByKeyword" resultMap="DroneResultMap">
+        select <include refid="Columns"/>
+        from drone
+        <where>
+            <if test="keyword != null and keyword != ''">
+                <bind name="kw" value="'%' + keyword + '%'"/>
+                and (
+                    drone_code like #{kw}
+                    or model like #{kw}
+                    or usage_scenario like #{kw}
+                )
+            </if>
+        </where>
+        order by updated_at desc
+    </select>
+
+</mapper>

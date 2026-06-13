@@ -1,0 +1,30 @@
+# Maven / Java
+target/
+*.jar
+*.war
+*.class
+
+# Node.js
+node_modules/
+dist/
+.vite/
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
